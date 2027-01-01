@@ -10,6 +10,7 @@ import { payeeErrorMessage } from '@/lib/payee-error-message'
 import { FiscalClientFields } from '@/components/fiscal-client-fields'
 import { FormDialogBody, FormDialogContent } from '@/components/form-dialog'
 import { More } from '@/components/fiscal-parts'
+import { PayeeLogoField } from '@/components/payee-logo-field'
 import { TaxIdKindPicker } from '@/components/tax-id-kind-picker'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -497,6 +498,7 @@ export function PayeeFormDialog({
             />
             {nameError && <FieldError id="payee-form-name-error">{nameError}</FieldError>}
           </div>
+          {payee && <PayeeLogoField key={payee.id} payee={payee} />}
           {/* Opened for a document, what it needs comes first. */}
           {forDocument ? [documents, contact] : [contact, documents]}
         </FormDialogBody>

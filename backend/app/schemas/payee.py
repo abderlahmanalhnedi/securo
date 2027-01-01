@@ -104,6 +104,8 @@ class PayeeRead(BaseModel):
     website: Optional[str] = None
     fiscal_details: Optional[dict[str, str | bool]] = None
     tax_ids: list[TaxIdRead] = []
+    # Read-only: set by uploading an image, read from `/api/payees/logo/{logo_id}`.
+    logo_id: Optional[uuid.UUID] = None
     created_at: datetime
     transaction_count: int = 0
 

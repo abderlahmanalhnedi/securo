@@ -3165,7 +3165,12 @@
     "deleteMultipleConfirm": "Tem certeza de que deseja excluir as {{count}} pessoas selecionadas? Isso também as removerá de todas as transações associadas.",
     "typeUnset": "Não informado",
     "website": "Site",
-    "hasSchedules": "Esta pessoa tem cobranças recorrentes. Encerre-as antes de mesclar."
+    "hasSchedules": "Esta pessoa tem cobranças recorrentes. Encerre-as antes de mesclar.",
+    "logo": "Logo",
+    "logoUpload": "Enviar",
+    "logoReplace": "Substituir",
+    "logoRemove": "Remover logo",
+    "logoFailed": "Não foi possível usar essa imagem."
   },
   "fiscal": {
     "kind": {

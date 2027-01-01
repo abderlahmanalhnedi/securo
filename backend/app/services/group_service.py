@@ -445,6 +445,7 @@ async def list_transactions(
     for tx in txs:
         tx.attachment_count = 0
         tx.payee_name = tx.payee_entity.name if tx.payee_entity else None
+        tx.payee_logo_id = tx.payee_entity.logo_id if tx.payee_entity else None
         # A linked member's row keeps its card ending in its own workspace.
         if tx.workspace_id != workspace_id:
             set_committed_value(tx, "card_masked_number", None)

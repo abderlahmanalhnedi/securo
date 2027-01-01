@@ -4,13 +4,16 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderWithProviders, t } from '@/test/utils'
 import type { Payee } from '@/types'
 
-const { create, update, taxIdKinds } = vi.hoisted(() => ({
+const { create, update, uploadLogo, removeLogo, logo, taxIdKinds } = vi.hoisted(() => ({
   create: vi.fn(),
   update: vi.fn(),
+  uploadLogo: vi.fn(),
+  removeLogo: vi.fn(),
+  logo: vi.fn(),
   taxIdKinds: vi.fn(),
 }))
 vi.mock('@/lib/api', () => ({
-  payees: { create, update },
+  payees: { create, update, uploadLogo, removeLogo, logo },
   fiscal: { taxIdKinds },
 }))
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }))
@@ -238,5 +241,42 @@ describe('PayeeFormDialog', () => {
     )
     expect(nameInput()).toHaveValue('Corner Bakery')
     expect(screen.getByLabelText(t('payees.notes'))).toHaveValue('')
+  })
+
+  it('saves a picked logo at once and shows it, then takes it away', async () => {
+    uploadLogo.mockResolvedValue({ ...acme, logo_id: 'logo-1' })
+    removeLogo.mockResolvedValue({ ...acme, logo_id: null })
+    logo.mockResolvedValue('data:image/png;base64,AA==')
+    const { user, onOpenChange } = renderForm({ payee: acme })
+
+    const file = new File(['x'], 'acme.png', { type: 'image/png' })
+    await user.upload(screen.getByTestId('payee-logo-input'), file)
+
+    expect(await screen.findByTestId('payee-logo')).toHaveAttribute('src', 'data:image/png;base64,AA==')
+    expect(uploadLogo).toHaveBeenCalledWith('payee-1', file)
+    expect(logo).toHaveBeenCalledWith('logo-1')
+    expect(onOpenChange).not.toHaveBeenCalled()
+
+    await user.click(screen.getByRole('button', { name: t('payees.logoRemove') }))
+    await waitFor(() => expect(screen.queryByTestId('payee-logo')).not.toBeInTheDocument())
+    expect(removeLogo).toHaveBeenCalledWith('payee-1')
+  })
+
+  it('says so when the image could not be used', async () => {
+    uploadLogo.mockRejectedValue(new Error('400'))
+    const { user } = renderForm({ payee: acme })
+
+    await user.upload(
+      screen.getByTestId('payee-logo-input'),
+      new File(['x'], 'acme.png', { type: 'image/png' }),
+    )
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(t('payees.logoFailed'))
+  })
+
+  it('offers no logo before the payee exists', () => {
+    renderForm()
+
+    expect(screen.queryByTestId('payee-logo-input')).not.toBeInTheDocument()
   })
 })

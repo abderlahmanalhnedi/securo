@@ -3152,7 +3152,12 @@
     "deletedMultiple": "{{count}}件の取引相手を削除しました",
     "typeUnset": "未設定",
     "website": "ウェブサイト",
-    "hasSchedules": "この取引相手には定期請求書があります。統合する前に終了してください。"
+    "hasSchedules": "この取引相手には定期請求書があります。統合する前に終了してください。",
+    "logo": "ロゴ",
+    "logoUpload": "アップロード",
+    "logoReplace": "差し替え",
+    "logoRemove": "ロゴを削除",
+    "logoFailed": "その画像は使用できませんでした。"
   },
   "fiscal": {
     "kind": {

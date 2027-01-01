@@ -72,6 +72,9 @@ class Payee(Base):
     # number. By the issuer's keys (`fiscal_documents.contract.Party.details`).
     # `address` above stays as it was typed; neither is guessed from the other.
     fiscal_details: Mapped[Optional[dict[str, str | bool]]] = mapped_column(JSON, nullable=True)
+    # The image a person picked for it, by the id of its file: the key is derived
+    # from it (`payee_logo_service.storage_key`). Null draws the category's icon.
+    logo_id: Mapped[Optional[uuid.UUID]] = mapped_column(UUID(as_uuid=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
 
     # Dynamically set by payee_service; not a DB column

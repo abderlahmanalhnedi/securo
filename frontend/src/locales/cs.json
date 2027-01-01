@@ -3310,7 +3310,12 @@
     "deletedMultiple": "Smazaní příjemci: {{count}}",
     "typeUnset": "Neurčeno",
     "website": "Web",
-    "hasSchedules": "Tento příjemce má opakované faktury. Před sloučením je ukončete."
+    "hasSchedules": "Tento příjemce má opakované faktury. Před sloučením je ukončete.",
+    "logo": "Logo",
+    "logoUpload": "Nahrát",
+    "logoReplace": "Nahradit",
+    "logoRemove": "Odstranit logo",
+    "logoFailed": "Tento obrázek se nepodařilo použít."
   },
   "fiscal": {
     "kind": {

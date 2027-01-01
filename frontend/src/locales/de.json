@@ -3153,7 +3153,12 @@
     "deleteMultipleConfirm": "Möchten Sie die {{count}} ausgewählten Zahlungsempfänger wirklich löschen? Dadurch werden sie auch aus allen zugehörigen Transaktionen entfernt.",
     "typeUnset": "Nicht angegeben",
     "website": "Website",
-    "hasSchedules": "Dieser Empfänger hat wiederkehrende Rechnungen. Beende sie vor dem Zusammenführen."
+    "hasSchedules": "Dieser Empfänger hat wiederkehrende Rechnungen. Beende sie vor dem Zusammenführen.",
+    "logo": "Logo",
+    "logoUpload": "Hochladen",
+    "logoReplace": "Ersetzen",
+    "logoRemove": "Logo entfernen",
+    "logoFailed": "Dieses Bild konnte nicht verwendet werden."
   },
   "fiscal": {
     "kind": {

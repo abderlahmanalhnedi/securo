@@ -600,6 +600,8 @@ export interface Transaction {
   payee: string | null
   payee_id: string | null
   payee_name: string | null
+  /** The payee's logo, read through `payees.logo`. Null or absent: it has none. */
+  payee_logo_id?: string | null
   notes: string | null
   transfer_pair_id: string | null
   /**
@@ -919,6 +921,8 @@ export interface Payee {
   tax_ids: PayeeTaxId[]
   /** What a fiscal document says of it besides its name and tax ids. Null until filled in. */
   fiscal_details?: FiscalConfig | null
+  /** The id of its image, null when it has none. Set by uploading one. */
+  logo_id?: string | null
   created_at: string
   transaction_count: number
 }

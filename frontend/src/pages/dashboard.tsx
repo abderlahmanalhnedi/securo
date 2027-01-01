@@ -1926,8 +1926,8 @@ export default function DashboardPage() {
                       >
                         {/* Category Icon */}
                         <div className="shrink-0">
-                          {row.splitSource
-                            ? <TransactionCategoryIcon tx={row.splitSource} size="md" />
+                          {row.splitSource ?? row.txRef
+                            ? <TransactionCategoryIcon tx={(row.splitSource ?? row.txRef)!} size="md" />
                             : <CategoryIcon icon={row.categoryIcon} color={row.categoryColor} size="md" />}
                         </div>
 
@@ -2049,8 +2049,8 @@ export default function DashboardPage() {
                           {/* w-full max-w-0: the cell takes the free width and lets the description truncate in it */}
                           <TableCell className="py-2.5 ps-5 sm:ps-0 w-full max-w-0">
                             <div className="flex items-center gap-3">
-                              {row.splitSource
-                                ? <TransactionCategoryIcon tx={row.splitSource} size="lg" />
+                              {row.splitSource ?? row.txRef
+                                ? <TransactionCategoryIcon tx={(row.splitSource ?? row.txRef)!} size="lg" />
                                 : <CategoryIcon icon={row.categoryIcon} color={row.categoryColor} size="lg" />}
                               <div className="min-w-0">
                                 <div className="flex items-center gap-2">

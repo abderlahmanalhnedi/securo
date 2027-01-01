@@ -3152,7 +3152,12 @@
     "deletedMultiple": "已刪除 {{count}} 個交易對象",
     "typeUnset": "未指定",
     "website": "網站",
-    "hasSchedules": "該交易對象有定期發票。請先終止再合併。"
+    "hasSchedules": "該交易對象有定期發票。請先終止再合併。",
+    "logo": "徽標",
+    "logoUpload": "上傳",
+    "logoReplace": "替換",
+    "logoRemove": "移除徽標",
+    "logoFailed": "無法使用該圖片。"
   },
   "fiscal": {
     "kind": {

@@ -1337,6 +1337,27 @@ export const payees = {
     const { data } = await api.post('/payees/bulk-delete', { ids })
     return data
   },
+  uploadLogo: async (id: string, file: File): Promise<Payee> => {
+    const form = new FormData()
+    form.append('file', file)
+    const { data } = await api.post(`/payees/${id}/logo`, form)
+    return data
+  },
+  removeLogo: async (id: string): Promise<Payee> => {
+    const { data } = await api.delete(`/payees/${id}/logo`)
+    return data
+  },
+  /** One logo as a data URL. Not an object URL: it is kept in the query cache
+   *  and shared by every row that shows it, so nobody could revoke it. */
+  logo: async (logoId: string): Promise<string> => {
+    const { data } = await api.get(`/payees/logo/${logoId}`, { responseType: 'blob' })
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader()
+      reader.onload = () => resolve(reader.result as string)
+      reader.onerror = () => reject(reader.error)
+      reader.readAsDataURL(data)
+    })
+  },
 }
 
 // Groups (split transactions)

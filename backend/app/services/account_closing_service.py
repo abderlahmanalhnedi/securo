@@ -27,12 +27,18 @@ from app.models.bank_connection import BankConnection
 from app.models.document_extraction import DocumentExtraction
 from app.models.invoice import Invoice, InvoiceSettings
 from app.models.invoice_attachment import InvoiceAttachment
+from app.models.payee import Payee
 from app.models.plugin_connection import PluginConnection
 from app.models.transaction_attachment import TransactionAttachment
 from app.models.user import User
 from app.models.workspace import Workspace
 from app.providers import get_storage_provider
-from app.services import backup_service, invoice_logo_service, user_removal_service
+from app.services import (
+    backup_service,
+    invoice_logo_service,
+    payee_logo_service,
+    user_removal_service,
+)
 from app.services.connection_service import DISCONNECTED_STATUS
 from app.services.operator_account_service import OPERATOR_ACTOR
 
@@ -244,6 +250,12 @@ async def stored_files(session: AsyncSession, workspace_ids: list[uuid.UUID]) ->
         except (KeyError, TypeError, ValueError):
             continue
     keys += sorted(invoice_logo_service.storage_key(w, logo) for w, logo in retained)
+    payee_logos = await session.execute(
+        select(Payee.workspace_id, Payee.logo_id).where(
+            Payee.workspace_id.in_(workspace_ids), Payee.logo_id.is_not(None)
+        )
+    )
+    keys += sorted(payee_logo_service.storage_key(w, logo) for w, logo in payee_logos.tuples() if logo)
     return keys
 
 

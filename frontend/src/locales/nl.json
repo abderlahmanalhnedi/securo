@@ -3154,7 +3154,12 @@
     "deletedMultiple": "{{count}} begunstigden verwijderd",
     "typeUnset": "Niet gespecificeerd",
     "website": "Website",
-    "hasSchedules": "Deze begunstigde heeft terugkerende facturen. Beëindig ze voordat je samenvoegt."
+    "hasSchedules": "Deze begunstigde heeft terugkerende facturen. Beëindig ze voordat je samenvoegt.",
+    "logo": "Logo",
+    "logoUpload": "Uploaden",
+    "logoReplace": "Vervangen",
+    "logoRemove": "Logo verwijderen",
+    "logoFailed": "Deze afbeelding kon niet worden gebruikt."
   },
   "fiscal": {
     "kind": {

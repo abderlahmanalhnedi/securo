@@ -3164,7 +3164,12 @@
     "deleteMultipleConfirm": "Tem a certeza que deseja eliminar as {{count}} entidades selecionadas? Isto também as irá remover de quaisquer transações associadas.",
     "typeUnset": "Não indicado",
     "website": "Site",
-    "hasSchedules": "Esta entidade tem cobranças recorrentes. Termine-as antes de mesclar."
+    "hasSchedules": "Esta entidade tem cobranças recorrentes. Termine-as antes de mesclar.",
+    "logo": "Logótipo",
+    "logoUpload": "Carregar",
+    "logoReplace": "Substituir",
+    "logoRemove": "Remover logótipo",
+    "logoFailed": "Não foi possível usar essa imagem."
   },
   "fiscal": {
     "kind": {

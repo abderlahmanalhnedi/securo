@@ -3152,7 +3152,12 @@
     "deletedMultiple": "{{count}} payees deleted",
     "typeUnset": "Not specified",
     "website": "Website",
-    "hasSchedules": "This payee has recurring invoices. End them before merging."
+    "hasSchedules": "This payee has recurring invoices. End them before merging.",
+    "logo": "Logo",
+    "logoUpload": "Upload",
+    "logoReplace": "Replace",
+    "logoRemove": "Remove logo",
+    "logoFailed": "That image could not be used."
   },
   "fiscal": {
     "kind": {

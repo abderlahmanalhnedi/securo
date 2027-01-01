@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { ChartPie } from 'lucide-react'
 
 import { CategoryIcon } from '@/components/category-icon'
+import { PayeeLogo } from '@/components/payee-logo'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { useDisplayLocale } from '@/hooks/use-display-locale'
 import { usePrivacyMode } from '@/hooks/use-privacy-mode'
@@ -23,24 +24,26 @@ const ICON_BOX = {
 const ICON_SIZE = { xs: 10, sm: 14, md: 16, lg: 20, xl: 22 } as const
 
 /**
- * The icon a transaction shows in lists: its category's, or a split marker
- * when the amount is spread across several categories.
+ * The icon a transaction shows in lists: its payee's logo when it has one,
+ * else its category's, or a split marker when the amount is spread across
+ * several categories.
  */
 export function TransactionCategoryIcon({
   tx,
   size = 'md',
   className,
 }: {
-  tx: SplitSource & Pick<Transaction, 'category'>
+  tx: SplitSource & Pick<Transaction, 'category' | 'payee_logo_id'>
   size?: keyof typeof ICON_BOX
   className?: string
 }) {
-  if (!isSplitByCategory(tx)) {
-    return (
-      <CategoryIcon icon={tx.category?.icon} color={tx.category?.color} size={size} className={className} />
-    )
-  }
-  return <SplitCategoryIcon size={size} className={className} />
+  const icon = isSplitByCategory(tx) ? (
+    <SplitCategoryIcon size={size} className={className} />
+  ) : (
+    <CategoryIcon icon={tx.category?.icon} color={tx.category?.color} size={size} className={className} />
+  )
+  if (!tx.payee_logo_id) return icon
+  return <PayeeLogo logoId={tx.payee_logo_id} size={size} className={className} fallback={icon} />
 }
 
 /** The marker for a row split across categories. */

@@ -1485,6 +1485,7 @@ async def get_transactions(
         for tx in transactions:
             tx.attachment_count = counts.get(tx.id, 0)
             tx.payee_name = tx.payee_entity.name if tx.payee_entity else None
+            tx.payee_logo_id = tx.payee_entity.logo_id if tx.payee_entity else None
             # The value `filter_date_col` read, so the list can show the
             # date it filtered and ordered the row by (#1386).
             tx.reporting_date = (
@@ -2045,6 +2046,7 @@ async def get_transaction(
         )
         transaction.attachment_count = count_result.scalar_one()
         transaction.payee_name = transaction.payee_entity.name if transaction.payee_entity else None
+        transaction.payee_logo_id = transaction.payee_entity.logo_id if transaction.payee_entity else None
         await reimbursement_service.annotate(session, [transaction])
     return transaction
 
@@ -2541,6 +2543,7 @@ async def get_transfer_candidates(
         for tx in candidates:
             tx.attachment_count = counts.get(tx.id, 0)
             tx.payee_name = tx.payee_entity.name if tx.payee_entity else None
+            tx.payee_logo_id = tx.payee_entity.logo_id if tx.payee_entity else None
 
     return candidates
 
@@ -2577,6 +2580,7 @@ async def get_transfer_pair(
     pair = result.scalars().first()
     if pair:
         pair.payee_name = pair.payee_entity.name if pair.payee_entity else None
+        pair.payee_logo_id = pair.payee_entity.logo_id if pair.payee_entity else None
     return pair
 
 

@@ -3152,7 +3152,12 @@
     "deletedMultiple": "{{count}} partner törölve",
     "typeUnset": "Nincs megadva",
     "website": "Weboldal",
-    "hasSchedules": "Ennek a partnernek ismétlődő számlái vannak. Az összevonás előtt zárd le őket."
+    "hasSchedules": "Ennek a partnernek ismétlődő számlái vannak. Az összevonás előtt zárd le őket.",
+    "logo": "Logó",
+    "logoUpload": "Feltöltés",
+    "logoReplace": "Csere",
+    "logoRemove": "Logó eltávolítása",
+    "logoFailed": "Ezt a képet nem lehet használni."
   },
   "fiscal": {
     "kind": {

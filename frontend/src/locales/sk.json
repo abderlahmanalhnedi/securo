@@ -3294,7 +3294,12 @@
     "deletedMultiple": "Vymazaní príjemcovia: {{count}}",
     "typeUnset": "Neurčené",
     "website": "Web",
-    "hasSchedules": "Tento príjemca má opakované faktúry. Pred zlúčením ich ukončite."
+    "hasSchedules": "Tento príjemca má opakované faktúry. Pred zlúčením ich ukončite.",
+    "logo": "Logo",
+    "logoUpload": "Nahrať",
+    "logoReplace": "Nahradiť",
+    "logoRemove": "Odstrániť logo",
+    "logoFailed": "Tento obrázok sa nepodarilo použiť."
   },
   "fiscal": {
     "kind": {

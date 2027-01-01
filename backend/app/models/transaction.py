@@ -339,6 +339,7 @@ class Transaction(Base):
     parent_owner_name = cast(Optional[str], None)
     attachment_count: int = 0
     payee_name = cast(Optional[str], None)
+    payee_logo_id = cast(Optional[uuid.UUID], None)
     running_balance = cast(Optional[float], None)
     running_balance_primary = cast(Optional[float], None)
     matched_amount = cast(Optional[Decimal], None)

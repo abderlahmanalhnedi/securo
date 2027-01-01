@@ -3267,7 +3267,12 @@
     "deleteMultipleConfirm": "Czy na pewno chcesz usunąć {{count}} wybranych odbiorców? Usunie to ich również ze wszystkich powiązanych transakcji.",
     "typeUnset": "Nie określono",
     "website": "Strona internetowa",
-    "hasSchedules": "Ten odbiorca ma faktury cykliczne. Zakończ je przed scaleniem."
+    "hasSchedules": "Ten odbiorca ma faktury cykliczne. Zakończ je przed scaleniem.",
+    "logo": "Logo",
+    "logoUpload": "Prześlij",
+    "logoReplace": "Zamień",
+    "logoRemove": "Usuń logo",
+    "logoFailed": "Nie udało się użyć tego obrazu."
   },
   "fiscal": {
     "kind": {

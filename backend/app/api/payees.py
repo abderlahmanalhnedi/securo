@@ -2,7 +2,7 @@ import uuid
 from datetime import date
 from typing import Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, UploadFile, status
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -16,7 +16,7 @@ from app.core.workspace_context import (
 )
 from app.schemas.payee import PayeeCreate, PayeeMergeRequest, PayeeRead, PayeeSummary, PayeeUpdate, PayeeBulkDeleteRequest
 from app.schemas.category import CategoryRead
-from app.services import payee_service
+from app.services import payee_logo_service, payee_service
 
 router = APIRouter(
     prefix="/api/payees", tags=["payees"],
@@ -71,6 +71,24 @@ async def list_payees(
 ):
     return await payee_service.get_payees(
         session, ctx.workspace.id, q=q, type=type, is_favorite=is_favorite
+    )
+
+
+@router.get("/logo/{logo_id}")
+async def read_payee_logo(
+    logo_id: uuid.UUID,
+    ctx: WorkspaceContext = Depends(current_workspace),
+):
+    """One logo by id, so a list asks once for each image and not for each row."""
+    data = await payee_logo_service.read(ctx.workspace.id, logo_id)
+    if data is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Logo not found")
+    return Response(
+        content=data,
+        media_type="image/png",
+        # Immutable: a new image is a new id, so a client that has this one
+        # never needs to ask again.
+        headers={"Cache-Control": "private, max-age=31536000, immutable"},
     )
 
 
@@ -134,6 +152,41 @@ async def update_payee(
     if not payee:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Payee not found")
     return payee
+
+
+@router.post("/{payee_id}/logo", response_model=PayeeRead)
+async def upload_payee_logo(
+    payee_id: uuid.UUID,
+    file: UploadFile,
+    ctx: WorkspaceContext = Depends(current_writable_workspace),
+    session: AsyncSession = Depends(get_async_session),
+):
+    """Give the payee an image, replacing the one it had."""
+    payee = await payee_service.get_payee(session, payee_id, ctx.workspace.id)
+    if not payee:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Payee not found")
+    try:
+        return await payee_logo_service.store(
+            session,
+            payee,
+            # One byte over the limit is enough to know it is too big.
+            await file.read(payee_logo_service.MAX_BYTES + 1),
+            file.content_type or "application/octet-stream",
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+
+
+@router.delete("/{payee_id}/logo", response_model=PayeeRead)
+async def remove_payee_logo(
+    payee_id: uuid.UUID,
+    ctx: WorkspaceContext = Depends(current_writable_workspace),
+    session: AsyncSession = Depends(get_async_session),
+):
+    payee = await payee_service.get_payee(session, payee_id, ctx.workspace.id)
+    if not payee:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Payee not found")
+    return await payee_logo_service.clear(session, payee)
 
 
 @router.delete("/{payee_id}", status_code=status.HTTP_204_NO_CONTENT)

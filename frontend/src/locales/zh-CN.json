@@ -3152,7 +3152,12 @@
     "deletedMultiple": "已删除 {{count}} 个交易对象",
     "typeUnset": "未指定",
     "website": "网站",
-    "hasSchedules": "该交易对象有定期发票。请先终止再合并。"
+    "hasSchedules": "该交易对象有定期发票。请先终止再合并。",
+    "logo": "徽标",
+    "logoUpload": "上传",
+    "logoReplace": "替换",
+    "logoRemove": "移除徽标",
+    "logoFailed": "无法使用该图片。"
   },
   "fiscal": {
     "kind": {

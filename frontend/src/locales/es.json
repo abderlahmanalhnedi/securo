@@ -3165,7 +3165,12 @@
     "deleteMultipleConfirm": "¿Estás seguro de que quieres eliminar los {{count}} beneficiarios seleccionados? Esto también los eliminará de cualquier transacción asociada.",
     "typeUnset": "Sin especificar",
     "website": "Sitio web",
-    "hasSchedules": "Este beneficiario tiene facturas recurrentes. Finalízalas antes de fusionar."
+    "hasSchedules": "Este beneficiario tiene facturas recurrentes. Finalízalas antes de fusionar.",
+    "logo": "Logo",
+    "logoUpload": "Subir",
+    "logoReplace": "Reemplazar",
+    "logoRemove": "Quitar logo",
+    "logoFailed": "No se pudo usar esa imagen."
   },
   "fiscal": {
     "kind": {

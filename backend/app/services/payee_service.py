@@ -14,6 +14,7 @@ from app.models.recurring_transaction import RecurringTransaction
 from app.models.category import Category
 from app.fiscal.registry import TaxIdKind, format_for_display, normalise_and_validate
 from app.schemas.payee import PayeeCreate, PayeeUpdate
+from app.services import payee_logo_service
 
 
 async def get_payees(
@@ -591,17 +592,22 @@ async def delete_payee(session: AsyncSession, payee_id: uuid.UUID, workspace_id:
         delete(PayeeMapping).where(PayeeMapping.target_id == payee_id)
     )
 
+    logo_id = payee.logo_id
     await session.delete(payee)
     await session.commit()
+    await payee_logo_service.discard(workspace_id, [logo_id])
     return True
 
 
 async def bulk_delete_payees(session: AsyncSession, workspace_id: uuid.UUID, payee_ids: list[uuid.UUID]) -> int:
     # Check which payees exist in this workspace first
     payees_query = await session.execute(
-        select(Payee.id).where(Payee.id.in_(payee_ids), Payee.workspace_id == workspace_id)
+        select(Payee.id, Payee.logo_id).where(
+            Payee.id.in_(payee_ids), Payee.workspace_id == workspace_id
+        )
     )
-    valid_ids = [row[0] for row in payees_query.all()]
+    found = payees_query.all()
+    valid_ids = [payee_id for payee_id, _ in found]
 
     if not valid_ids:
         return 0
@@ -625,6 +631,7 @@ async def bulk_delete_payees(session: AsyncSession, workspace_id: uuid.UUID, pay
     )
     
     await session.commit()
+    await payee_logo_service.discard(workspace_id, [logo_id for _, logo_id in found])
     return cast(CursorResult, result).rowcount
 
 
@@ -709,6 +716,7 @@ async def merge_payees(
     # so each one moves to the target first, unless the target already holds
     # that kind: uq_payee_tax_id_kind allows one document per kind.
     held_kinds = {document.kind for document in target.tax_ids}
+    unused_logos: list[Optional[uuid.UUID]] = []
     for source_id in source_ids:
         if source_id == target_id:
             continue
@@ -721,9 +729,14 @@ async def merge_payees(
             # Whole or not at all: half an address of each is nobody's.
             if source.fiscal_details and not target.fiscal_details:
                 target.fiscal_details = source.fiscal_details
+            if target.logo_id is None:
+                target.logo_id = source.logo_id
+            else:
+                unused_logos.append(source.logo_id)
             await session.delete(source)
 
     await session.commit()
+    await payee_logo_service.discard(workspace_id, unused_logos)
     return reassigned
 
 

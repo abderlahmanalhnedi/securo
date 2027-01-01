@@ -42,6 +42,7 @@ import { PageHeader } from '@/components/page-header'
 import { calculateRangeSelection } from '@/lib/selection-utils'
 import { PayeeDetailDialog } from '@/components/payee-detail-dialog'
 import { PayeeFormDialog } from '@/components/payee-form-dialog'
+import { PayeeLogo } from '@/components/payee-logo'
 import {
   Select,
   SelectContent,
@@ -658,10 +659,15 @@ export default function PayeesPage() {
                     )}
                   </TableCell>
                   <TableCell className="py-2.5 max-w-0 w-full">
-                    <p className="whitespace-normal break-words text-sm font-semibold text-foreground sm:truncate" title={payee.name}>{payee.name}</p>
-                    {payee.notes && (
-                      <p className="text-xs text-muted-foreground mt-0.5 truncate" title={payee.notes}>{payee.notes}</p>
-                    )}
+                    <div className="flex items-center gap-2">
+                      {payee.logo_id && <PayeeLogo logoId={payee.logo_id} size="sm" />}
+                      <div className="min-w-0 flex-1">
+                        <p className="whitespace-normal break-words text-sm font-semibold text-foreground sm:truncate" title={payee.name}>{payee.name}</p>
+                        {payee.notes && (
+                          <p className="text-xs text-muted-foreground mt-0.5 truncate" title={payee.notes}>{payee.notes}</p>
+                        )}
+                      </div>
+                    </div>
                   </TableCell>
                   <TableCell className="hidden py-2.5 text-start md:table-cell">
                     {payee.type && (

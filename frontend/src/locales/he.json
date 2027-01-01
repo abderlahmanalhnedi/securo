@@ -3179,7 +3179,12 @@
     "deletedMultiple": "{{count}} מוטבים נמחקו",
     "typeUnset": "לא צוין",
     "website": "אתר",
-    "hasSchedules": "למוטב הזה יש חשבוניות חוזרות. יש לסיים אותן לפני המיזוג."
+    "hasSchedules": "למוטב הזה יש חשבוניות חוזרות. יש לסיים אותן לפני המיזוג.",
+    "logo": "לוגו",
+    "logoUpload": "העלאה",
+    "logoReplace": "החלפה",
+    "logoRemove": "הסרת לוגו",
+    "logoFailed": "לא ניתן להשתמש בתמונה הזו."
   },
   "fiscal": {
     "kind": {

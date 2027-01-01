@@ -75,7 +75,12 @@ from app.models.transaction_category_line import TransactionCategoryLine
 from app.models.transaction_split import TransactionSplit
 from app.models.workspace import Workspace, WorkspaceMember, WorkspaceTaxId
 from app.providers import get_storage_provider
-from app.services import invoice_logo_service, rule_service, workspace_service
+from app.services import (
+    invoice_logo_service,
+    payee_logo_service,
+    rule_service,
+    workspace_service,
+)
 from app.services.attachment_service import sanitize_filename
 from app.services.category_defaults import (
     CATEGORY_TO_GROUP,
@@ -602,8 +607,8 @@ def _rewrite_json(value: Any, id_map: dict[str, str]) -> Any:
     return value
 
 
-def _invoice_logo_ids(name: str, row: dict[str, Any]) -> list[str]:
-    if name == "invoice_settings" and row.get("logo_id"):
+def _logo_ids(name: str, row: dict[str, Any]) -> list[str]:
+    if name in ("invoice_settings", "payees") and row.get("logo_id"):
         return [str(row["logo_id"])]
     if name == "invoices":
         snapshot = row.get("snapshot") or {}
@@ -613,14 +618,22 @@ def _invoice_logo_ids(name: str, row: dict[str, Any]) -> list[str]:
     return []
 
 
-def _clear_invoice_logo_reference(name: str, row: dict[str, Any]) -> None:
-    if name == "invoice_settings":
+def _clear_logo_reference(name: str, row: dict[str, Any]) -> None:
+    if name in ("invoice_settings", "payees"):
         row["logo_id"] = None
         return
     snapshot = row.get("snapshot")
     issuer = snapshot.get("issuer") if isinstance(snapshot, dict) else None
     if isinstance(issuer, dict):
         issuer["logo_id"] = None
+
+
+def _logo_files(name: str) -> tuple[Any, str, str]:
+    """The service that keeps a table's logos, their folder in the archive and
+    what a warning calls one."""
+    if name == "payees":
+        return payee_logo_service, "payee_logos", "Payee logo"
+    return invoice_logo_service, "invoice_logos", "Invoice logo"
 
 
 async def get_backup_config(session: AsyncSession, workspace_id: uuid.UUID) -> BackupConfig:
@@ -770,7 +783,7 @@ async def _fetch_entity_rows(
     return [_serialize_model(row) for row in result.scalars().all()]
 
 
-_TABLES_WITH_LOGOS = frozenset({"invoice_settings", "invoices"})
+_TABLES_WITH_LOGOS = frozenset({"invoice_settings", "invoices", "payees"})
 
 
 @asynccontextmanager
@@ -873,20 +886,21 @@ async def build_backup_zip(
                 rows = rows_with_files
 
             if name in _TABLES_WITH_LOGOS:
+                logos, folder, label = _logo_files(name)
                 for row in rows:
-                    for logo_id in _invoice_logo_ids(name, row):
+                    for logo_id in _logo_ids(name, row):
                         if logo_id in archived_logo_ids:
                             continue
-                        logo_data = await invoice_logo_service.read(
+                        logo_data = await logos.read(
                             workspace.id, uuid.UUID(logo_id)
                         )
                         if logo_data is None:
                             warnings.append(
-                                "Invoice logo skipped because its stored file was "
+                                f"{label} skipped because its stored file was "
                                 f"unavailable: {logo_id}"
                             )
                             continue
-                        zf.writestr(f"invoice_logos/{logo_id}.png", logo_data)
+                        zf.writestr(f"{folder}/{logo_id}.png", logo_data)
                         archived_logo_ids.add(logo_id)
             entity_counts[name] = len(rows)
             zf.writestr(f"{name}.json", json.dumps(rows, indent=2, ensure_ascii=False))
@@ -2274,15 +2288,16 @@ async def restore_backup_bytes(
                 model = MODEL_SPECS[name].model
                 assert model is not None
 
-                if name in {"invoice_settings", "invoices"}:
+                if name in _TABLES_WITH_LOGOS:
+                    logos, folder, label = _logo_files(name)
                     for row in rows:
-                        for logo_id in _invoice_logo_ids(name, row):
+                        for logo_id in _logo_ids(name, row):
                             if logo_id in uploaded_logo_ids:
                                 continue
-                            backup_path = f"invoice_logos/{logo_id}.png"
+                            backup_path = f"{folder}/{logo_id}.png"
                             if backup_path not in zf.namelist():
                                 if mode == BackupRestoreMode.current_workspace:
-                                    existing_key = invoice_logo_service.storage_key(
+                                    existing_key = logos.storage_key(
                                         target_workspace.id, uuid.UUID(logo_id)
                                     )
                                     try:
@@ -2293,12 +2308,12 @@ async def restore_backup_bytes(
                                         uploaded_logo_ids.add(logo_id)
                                         continue
                                 warnings.append(
-                                    "Invoice logo skipped because backup data is "
+                                    f"{label} skipped because backup data is "
                                     f"missing: {logo_id}"
                                 )
-                                _clear_invoice_logo_reference(name, row)
+                                _clear_logo_reference(name, row)
                                 continue
-                            logo_key = invoice_logo_service.storage_key(
+                            logo_key = logos.storage_key(
                                 target_workspace.id, uuid.UUID(logo_id)
                             )
                             previous_logo = None

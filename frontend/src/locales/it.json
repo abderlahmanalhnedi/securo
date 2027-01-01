@@ -3165,7 +3165,12 @@
     "deleteMultipleConfirm": "Sei sicuro di voler eliminare i {{count}} beneficiari selezionati? Questo li rimuoverà anche da tutte le transazioni associate.",
     "typeUnset": "Non specificato",
     "website": "Sito web",
-    "hasSchedules": "Questo beneficiario ha fatture ricorrenti. Terminale prima di unire."
+    "hasSchedules": "Questo beneficiario ha fatture ricorrenti. Terminale prima di unire.",
+    "logo": "Logo",
+    "logoUpload": "Carica",
+    "logoReplace": "Sostituisci",
+    "logoRemove": "Rimuovi logo",
+    "logoFailed": "Non è stato possibile usare questa immagine."
   },
   "fiscal": {
     "kind": {
